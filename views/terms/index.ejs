@@ -1,0 +1,35 @@
+<%- include('../layout', { body: `
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-semibold">المصطلحات</h2>
+    <div class="add-btn-container">
+      <input id="termsSearch" placeholder="بحث..." class="form-input" style="min-width:200px;margin-left:12px">
+      <a href="/terms/new" class="add-btn-large">إضافة مصطلح جديد</a>
+    </div>
+  </div>
+  <div class="bg-white rounded shadow">
+    <table class="w-full text-right">
+      <thead class="bg-gray-100"><tr><th class="p-2">id</th><th class="p-2">العنوان</th><th class="p-2">الوصف</th><th class="p-2">صور</th><th class="p-2">إجراءات</th></tr></thead>
+      <tbody>
+        ${terms.map(t => `
+          <tr class="border-t">
+            <td class="p-2">${t.id}</td>
+            <td class="p-2 font-medium">${t.label}</td>
+            <td class="p-2">${(t.description||'').slice(0,120)}</td>
+            <td class="p-2">${t.images && t.images.length? t.images.map(i=>`<img src="/static/uploads/${i}" class="thumb inline-block mr-2">`).join('') : '-'}</td>
+            <td class="p-2">
+              <a class="icon-btn" href="/terms/${t.id}/edit" title="تعديل" data-tooltip="تعديل" aria-label="تعديل">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4h8M4 21l7-7 3 3 7-7"/></svg>
+              </a>
+              <form method="post" action="/terms/${t.id}/delete" style="display:inline;margin-left:8px">
+                <button class="icon-btn danger" title="حذف" data-tooltip="حذف" aria-label="حذف" onclick="return confirm('هل أنت متأكد؟')">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6h18M8 6v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6M10 6V4a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </form>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  </div>
+  <script>initTableSearch('termsSearch','table');</script>
+` }) %>

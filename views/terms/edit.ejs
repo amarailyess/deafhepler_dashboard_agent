@@ -1,0 +1,33 @@
+<%- include('../layout', { body: `
+  <div class="card max-w-2xl mx-auto">
+    <h2 class="font-semibold mb-4 text-right">تعديل مصطلح #${term.id}</h2>
+    <form method="post" action="/terms/${term.id}" enctype="multipart/form-data" class="space-y-4">
+      <div>
+        <label class="block text-right mb-1">العنوان (عربي)</label>
+        <input name="label" value="${term.label||''}" required class="form-input">
+      </div>
+      <div>
+        <label class="block text-right mb-1">الوصف</label>
+        <textarea name="description" class="form-input" rows="4">${term.description||''}</textarea>
+      </div>
+  <div class="text-right">الصور الحالية:</div>
+  <div class="preview-grid">
+    ${term.images && term.images.length? term.images.map(i=>`<div class="preview-item existing"><img src="/static/uploads/${i}"><button type="button" class="remove-preview" onclick="this.parentNode.remove()">×</button></div>`).join('') : '<div class="text-muted">لا توجد</div>'}
+  </div>
+  <div class="mt-3">
+    <label class="block text-right mb-1">تغيير/إضافة صور (يمكن اختيار عدة صور)</label>
+    <div class="file-drop file-drop-images" tabindex="0"><div class="file-drop-inner"><div class="file-icon">🖼️</div><div class="file-meta">اسحب الصور هنا أو اضغط للاختيار</div></div></div>
+    <input id="imagesInput" type="file" name="images" accept="image/*" multiple class="hidden">
+    <div class="preview-grid preview-images"></div>
+  </div>
+  <div class="text-right mt-4">الفيديو الحالي: ${term.video?`<video width="300" controls src="/static/uploads/${term.video}"></video>`:'لا يوجد'}</div>
+  <div class="mt-2">
+    <label class="block text-right mb-1">تغيير/إضافة فيديو</label>
+    <div class="file-drop file-drop-video" tabindex="0"><div class="file-drop-inner"><div class="file-icon">🎬</div><div class="file-meta">اسحب فيديو هنا أو اضغط للاختيار</div></div></div>
+    <input id="videoInput" type="file" name="video" accept="video/*" class="hidden">
+    <div class="preview-grid preview-video"></div>
+  </div>
+  <div class="text-right"><button class="add-btn-large">حفظ التغييرات</button></div>
+    </form>
+  </div>
+` }) %>

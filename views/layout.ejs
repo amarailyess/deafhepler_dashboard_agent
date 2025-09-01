@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>لوحة تحكم DeafHelper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body class="font-sans bg-slate-50 text-slate-800">
+  <div class="min-h-screen flex flex-row-reverse">
+      <!-- Main content (left in DOM, visual left for LTR, but we keep sidebar on right) -->
+      <div class="flex-1">
+        <header class="topbar">
+          <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <button id="menuBtn" class="md:hidden p-2 rounded header-icon">☰</button>
+              <h1 class="text-lg font-semibold">لوحة تحكم DeafHelper</h1>
+            </div>
+            <div class="flex items-center gap-3">
+              <nav class="hidden sm:flex items-center gap-3">
+                <a href="/dashboard" class="header-link">لوحة</a>
+                <a href="/services" class="header-link">الخدمات</a>
+                <a href="/terms" class="header-link">المصطلحات</a>
+              </nav>
+              <div class="hidden sm:block">
+                <input placeholder="ابحث..." class="form-input header-search">
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="/services/new" class="header-btn">إضافة خدمة</a>
+                <a href="/terms/new" class="header-btn">إضافة مصطلح</a>
+              </div>
+              <a href="/export/services" class="text-sm text-white/90 hover:text-white">تصدير CSV</a>
+              <div class="flex items-center gap-3">
+                <div class="text-sm text-white/80">admin</div>
+                <div class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">A</div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto p-6">
+          <%- body %>
+        </main>
+      </div>
+
+  <!-- Sidebar (on right) -->
+      <aside class="w-72 hidden md:block md:order-last sidebar">
+        <div class="p-6">
+          <div class="mb-6 text-right">
+            <div class="text-xs text-white/80">لوحة</div>
+            <div class="text-2xl font-bold text-white">DeafHelper</div>
+            <div class="text-sm text-white/80">إدارة المحتوى</div>
+          </div>
+          <nav class="space-y-2 text-right">
+            <a data-path="/dashboard" href="/dashboard" class="sidebar-link">
+              <span>لوحة</span><span class="icon">🏠</span>
+            </a>
+            <a data-path="/services" href="/services" class="sidebar-link">
+              <span>الخدمات</span><span class="icon">🎥</span>
+            </a>
+            <a data-path="/terms" href="/terms" class="sidebar-link">
+              <span>المصطلحات</span><span class="icon">📚</span>
+            </a>
+            <a data-path="/users" href="/users" class="sidebar-link">
+              <span>المستخدمون</span><span class="icon">👥</span>
+            </a>
+            <div class="mt-4 border-t border-white/10 pt-3">
+              <a data-path="/settings" href="/settings" class="sidebar-link">
+                <span>الإعدادات</span><span class="icon">⚙️</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/static/app.js"></script>
+    <script>
+      // mobile menu toggle: show a simple slide-in panel
+      document.getElementById('menuBtn')?.addEventListener('click', function(){
+        const panel = document.querySelector('aside');
+        if (!panel) return;
+        panel.classList.toggle('hidden');
+      });
+    </script>
+  </body>
+</html>

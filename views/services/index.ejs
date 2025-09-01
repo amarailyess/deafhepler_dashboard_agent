@@ -1,0 +1,52 @@
+<%- include('../layout', { body: `
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-semibold">الخدمات</h2>
+    <div class="add-btn-container">
+      <input id="servicesSearch" placeholder="بحث..." class="form-input" style="min-width:200px;margin-left:12px">
+      <a href="/services/new" class="add-btn-large">إضافة خدمة جديدة</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-right align-middle">
+        <thead>
+          <tr>
+            <th class="p-3 text-sm text-muted">#</th>
+            <th class="p-3 text-sm text-muted">العنوان</th>
+            <th class="p-3 text-sm text-muted">الوصف</th>
+            <th class="p-3 text-sm text-muted">ميديا</th>
+            <th class="p-3 text-sm text-muted">الحالة</th>
+            <th class="p-3 text-sm text-muted">إجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${services.map(s => `
+            <tr class="border-t">
+              <td class="p-3 font-medium">${s.id}</td>
+              <td class="p-3 font-semibold">${s.label}</td>
+              <td class="p-3 text-muted">${(s.description||'').slice(0,140)}</td>
+              <td class="p-3">
+                ${s.image?`<img src="/static/uploads/${s.image}" class="thumb inline-block">`:'-' }
+                ${s.video?`<div class="mt-2"><video width="160" controls src="/static/uploads/${s.video}"></video></div>`:''}
+              </td>
+              <td class="p-3">${s.status==1?'<span class="badge">منشور</span>':'<span class="badge" style="background:#fff7ed;color:#92400e">مسودة</span>'}</td>
+              <td class="p-3">
+                <a class="icon-btn" href="/services/${s.id}/edit" title="تعديل" data-tooltip="تعديل" aria-label="تعديل">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4h8M4 21l7-7 3 3 7-7"/></svg>
+                </a>
+                <form method="post" action="/services/${s.id}/delete" style="display:inline;margin-left:8px">
+                  <button class="icon-btn danger" title="حذف" data-tooltip="حذف" aria-label="حذف" onclick="return confirm('هل أنت متأكد؟')">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6h18M8 6v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6M10 6V4a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2"/></svg>
+                  </button>
+                </form>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>initTableSearch('servicesSearch','table');</script>
+` }) %>

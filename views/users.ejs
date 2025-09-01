@@ -1,0 +1,14 @@
+<%- include('./layout', { body: `
+  <div class="bg-white p-4 rounded shadow">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="font-semibold">المستخدمون</h2>
+      <a href="/users/new" class="text-sm text-blue-600">إضافة مستخدم</a>
+    </div>
+    <table class="w-full text-right">
+      <thead><tr><th>id</th><th>username</th><th>email</th><th>role</th></tr></thead>
+      <tbody>
+        ${users.map(u=>`<tr><td>${u.id}</td><td>${u.username}</td><td>${u.email}</td><td>${u.role||'-'}</td></tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+` }) %>

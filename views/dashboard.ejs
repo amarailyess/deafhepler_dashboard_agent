@@ -1,0 +1,36 @@
+<%- include('./layout', { body: `
+  <div class="grid grid-cols-3 gap-6">
+    <div class="card text-right border-t-4" style="border-color:var(--accent)">
+      <h3 class="font-semibold">الخدمات</h3>
+      <p class="text-3xl mt-2 text-slate-700 font-bold">${services.length}</p>
+      <p class="text-sm text-muted mt-2">إجمالي الخدمات</p>
+    </div>
+    <div class="card text-right border-t-4" style="border-color:#f59e0b">
+      <h3 class="font-semibold">المصطلحات</h3>
+      <p class="text-3xl mt-2 text-slate-700 font-bold">${terms.length}</p>
+      <p class="text-sm text-muted mt-2">إجمالي المصطلحات</p>
+    </div>
+    <div class="card text-right border-t-4" style="border-color:#10b981">
+      <h3 class="font-semibold">المستخدمون</h3>
+      <p class="text-3xl mt-2 text-slate-700 font-bold">${users.length}</p>
+      <p class="text-sm text-muted mt-2">المستخدمون المسجلون</p>
+    </div>
+  </div>
+
+  <div class="mt-6 card">
+    <h3 class="font-semibold">نظرة عامة على الإضافات</h3>
+    <canvas id="servicesChart"></canvas>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('servicesChart');
+    if (ctx) {
+      new Chart(ctx, {
+        type: 'bar',
+        data: { labels: ['أسبوع1','أسبوع2','أسبوع3','أسبوع4'], datasets:[{label:'إضافات',data:[5,8,6,10],backgroundColor:'#2563eb'}] },
+        options: { responsive:true }
+      });
+    }
+  </script>
+` }) %>
